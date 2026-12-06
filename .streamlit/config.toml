@@ -1,0 +1,26 @@
+# Light and dark themes. The app follows the phone's / computer's setting ("Auto"),
+# and the sidebar switch (or ⋮ menu → Settings) picks Light or Dark.
+[theme]
+font = "sans serif"
+
+[theme.light]
+primaryColor = "#0f6b5c"          # brand: deep teal-green (trust, money)
+backgroundColor = "#f6f7f5"       # page plane
+secondaryBackgroundColor = "#ffffff"
+textColor = "#191919"
+
+[theme.dark]
+primaryColor = "#1f8a73"          # same brand, lifted for contrast on dark
+backgroundColor = "#0e1513"
+secondaryBackgroundColor = "#18211e"
+textColor = "#e6ebe8"
+
+[client]
+toolbarMode = "viewer"            # keeps the ⋮ menu (theme switch) but hides developer options
+showErrorDetails = false
+
+[server]
+maxUploadSize = 15
+
+[browser]
+gatherUsageStats = false

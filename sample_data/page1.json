@@ -1,0 +1,81 @@
+{
+  "entries": [
+    {
+      "customer_name": "Aslam bhai",
+      "phone": "0300-1234567",
+      "date": "2026-08-14",
+      "entry_type": "credit",
+      "amount": 2450,
+      "items": "aata 20kg, ghee",
+      "raw_text": "",
+      "confidence": 1.0,
+      "source": "demo"
+    },
+    {
+      "customer_name": "Nasreen baji",
+      "phone": "0321-7654321",
+      "date": "2026-08-20",
+      "entry_type": "credit",
+      "amount": 1200,
+      "items": "doodh, cheeni",
+      "raw_text": "",
+      "confidence": 1.0,
+      "source": "demo"
+    },
+    {
+      "customer_name": "Aslam bhai",
+      "phone": null,
+      "date": "2026-09-02",
+      "entry_type": "payment",
+      "amount": 1000,
+      "items": null,
+      "raw_text": "",
+      "confidence": 1.0,
+      "source": "demo"
+    },
+    {
+      "customer_name": "Bilal",
+      "phone": "0333-5550001",
+      "date": "2026-09-10",
+      "entry_type": "credit",
+      "amount": 3800,
+      "items": "rice 10kg, daal, oil",
+      "raw_text": "",
+      "confidence": 1.0,
+      "source": "demo"
+    },
+    {
+      "customer_name": "Nasreen baji",
+      "phone": null,
+      "date": "2026-09-25",
+      "entry_type": "payment",
+      "amount": 1200,
+      "items": null,
+      "raw_text": "",
+      "confidence": 1.0,
+      "source": "demo"
+    },
+    {
+      "customer_name": "Rashid sahab",
+      "phone": "0345-9988776",
+      "date": "2026-10-01",
+      "entry_type": "credit",
+      "amount": 5600,
+      "items": "monthly rashan",
+      "raw_text": "",
+      "confidence": 1.0,
+      "source": "demo"
+    },
+    {
+      "customer_name": "Bilal",
+      "phone": null,
+      "date": "2026-10-18",
+      "entry_type": "credit",
+      "amount": 950,
+      "items": "soap, surf",
+      "raw_text": "",
+      "confidence": 1.0,
+      "source": "demo"
+    }
+  ]
+}

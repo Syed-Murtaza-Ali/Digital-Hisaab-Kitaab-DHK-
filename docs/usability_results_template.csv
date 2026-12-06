@@ -1,0 +1,2 @@
+participant,date,shop_type,age_band,current_method,phone_comfort,t1_success,t1_seconds,t2_success,t2_seconds,t3_success,t3_seconds,t4_success,t4_seconds,t5_success,t5_seconds,t6_success,t6_seconds,t7_success,t7_seconds,t8_success,t8_seconds,t9_success,t9_seconds,sus1,sus2,sus3,sus4,sus5,sus6,sus7,sus8,sus9,sus10,trust_ai,would_use,pay_rs_month,best_feature,missing,notes
+P1,2026-12-08,kiryana,30-45,register,3,1,45,0.5,80,1,30,1,40,1,35,1,20,1,10,1,60,1,50,4,2,4,2,4,2,4,2,4,2,4,4,300,"EXAMPLE ROW - delete me","","replace this row with real data"

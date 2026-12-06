@@ -1,0 +1,8 @@
+google-genai>=1.0
+streamlit>=1.50
+pandas>=2.0
+pillow>=10.0
+psycopg[binary]>=3.1
+altair>=5
+pypdfium2>=4.20
+openpyxl>=3.1

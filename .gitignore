@@ -1,0 +1,18 @@
+__pycache__/
+.pytest_cache/
+data/
+*.db
+.env
+.streamlit/secrets.toml
+*.zip
+db_url.txt
+.db_url
+
+# real shop pages and test outputs may contain customer names: keep them off GitHub
+sample_data/real/
+**/eval_results.csv
+**/eval_runs.csv
+khatalens_accuracy*.csv
+hisaab_kitaab_accuracy*.csv
+hisaab_kitaab_backup*.xlsx
+hisaab_kitaab_customers*.csv

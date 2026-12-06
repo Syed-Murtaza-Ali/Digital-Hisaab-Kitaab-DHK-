@@ -1,0 +1,81 @@
+{
+  "entries": [
+    {
+      "customer_name": "Rashid sahab",
+      "phone": null,
+      "date": "2026-10-28",
+      "entry_type": "payment",
+      "amount": 2000,
+      "items": null,
+      "raw_text": "",
+      "confidence": 1.0,
+      "source": "demo"
+    },
+    {
+      "customer_name": "Zainab",
+      "phone": "0312-4445566",
+      "date": "2026-11-03",
+      "entry_type": "credit",
+      "amount": 780,
+      "items": "biscuit, chai patti",
+      "raw_text": "",
+      "confidence": 1.0,
+      "source": "demo"
+    },
+    {
+      "customer_name": "Aslam bhai",
+      "phone": null,
+      "date": "2026-11-08",
+      "entry_type": "credit",
+      "amount": 1650,
+      "items": "cooking oil 5L",
+      "raw_text": "",
+      "confidence": 1.0,
+      "source": "demo"
+    },
+    {
+      "customer_name": "Kamran",
+      "phone": "0301-2223334",
+      "date": "2026-11-15",
+      "entry_type": "credit",
+      "amount": 4200,
+      "items": "rashan",
+      "raw_text": "",
+      "confidence": 1.0,
+      "source": "demo"
+    },
+    {
+      "customer_name": "Zainab",
+      "phone": null,
+      "date": "2026-11-22",
+      "entry_type": "payment",
+      "amount": 500,
+      "items": null,
+      "raw_text": "",
+      "confidence": 1.0,
+      "source": "demo"
+    },
+    {
+      "customer_name": "Nasreen baji",
+      "phone": null,
+      "date": "2026-11-25",
+      "entry_type": "credit",
+      "amount": 640,
+      "items": "anday, double roti",
+      "raw_text": "",
+      "confidence": 1.0,
+      "source": "demo"
+    },
+    {
+      "customer_name": "Kamran",
+      "phone": null,
+      "date": "2026-12-01",
+      "entry_type": "payment",
+      "amount": 1000,
+      "items": null,
+      "raw_text": "",
+      "confidence": 1.0,
+      "source": "demo"
+    }
+  ]
+}
