@@ -21,6 +21,7 @@ Digital Hisaab Kitaab reads it with vision AI and gives them:
 Also:
 
 - **🎤 Voice entry:** say or type *"Aslam ko 500 ka udhaar, Bilal ne 300 diye"*. Typed sentences work even without AI, using built-in rules.
+- **🎤 Say any transaction** (on **New bill** and **Orders**): one voice note or sentence such as *"Aslam ko 2 cheeni aur 1 atta diya, 500 cash baqi udhaar, bijli ka bill 4500, Rehman Traders se 10 atta liye"* becomes a bill, an expense and a stock purchase. Gemini matches the items to your price list; you check and edit each one, then **Save all** records them with the shop's rules (stock, udhaar, supplier account, receipt). Kinds: sale, udhaar given, payment received, expense, stock bought, supplier payment, tailor/dry-cleaner order. Without AI, udhaar, payment and expense sentences still work.
 - **📅 Daily summary** to the shopkeeper's own WhatsApp: today's udhaar and payments, total outstanding, and who to remind.
 - **🚚 Distributor view:** sales, profit, stock and udhaar of every shop a distributor supplies: who to visit first (and why), sales by shop, udhaar by age, items running low (a ready order for the sales rep), and one shop in detail. Totals only, never customer names.
 - **🌐 English / اردو** interface (right-to-left Urdu) and **🌙 dark mode**: the sidebar switches, or Auto follows the phone.
@@ -120,6 +121,7 @@ See **[DEPLOY.md](DEPLOY.md)**: Streamlit Community Cloud for the app, Neon Post
 | `khata/extract.py` | Vision prompts: khata page → entries; supplier bill → items |
 | `khata/pages.py` | PDF → page images (pypdfium2) |
 | `khata/voice.py` | Voice note / sentence → ledger lines (Gemini audio; offline rule parser) |
+| `khata/transactions.py` | Voice note / sentence → any shop transaction (sale, udhaar, payment, expense, purchase, supplier payment, order): understand, match to products, check, save |
 | `khata/insights.py` | Daily WhatsApp summary; udhaar table per shop; demo shop network |
 | `app.py` | Common setup (language, theme, sign-in, sidebar), then the page menu for this shop type |
 | `khata/views/` | One file per page: `home`, `sales`, `inventory`, `orders`, `customers`, `suppliers`, `expenses`, `reports`, `settings`, `udhaar` (scan, credit book, reminders, add entry, accuracy), `distributor`; `common.py` holds shared helpers |
@@ -133,7 +135,7 @@ See **[DEPLOY.md](DEPLOY.md)**: Streamlit Community Cloud for the app, Neon Post
 | `khata/storage.py` | Storage: Neon Postgres when `DATABASE_URL` is set, else local SQLite; data kept per shop. Shop tables (products, stock moves, sales, expenses, customers, orders, suppliers, supplier payments) are defined once and created on both. |
 | `khata/config.py` | Reads Streamlit Cloud secrets; shop sign-in |
 | `sample_data/` | Demo pages + ground truth; `make_samples.py` regenerates them |
-| `tests/` | 57 automated tests: ledger, storage (SQLite + Postgres), metrics, voice, reminders, **shop rules** (`test_shop.py`), Urdu coverage |
+| `tests/` | 66 automated tests: ledger, storage (SQLite + Postgres), metrics, voice, reminders, **shop rules** (`test_shop.py`), Urdu coverage |
 | `tests/evaluate_extraction.py` | Batch accuracy test on labelled pages, any model/mode |
 | `tests/summarize_usability.py` | SUS score and task results from the shopkeeper tests |
 | `docs/TESTING_REPORT.md`, `docs/USABILITY_TEST.md` | Testing Report template; shopkeeper test kit (Urdu/English) |

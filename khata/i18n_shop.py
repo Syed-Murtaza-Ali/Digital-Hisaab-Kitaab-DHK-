@@ -306,4 +306,35 @@ UR_SHOP = {
     "Items each shop needs soon: a ready order for your sales rep.": "ہر دکان کو جلد کیا چاہیے: آپ کے سیلز مین کے لیے تیار آرڈر۔",
     "No shop is running low on stock.": "کسی دکان کا اسٹاک کم نہیں۔",
     "One shop in detail": "ایک دکان کی تفصیل", "{n} items running low": "{n} چیزیں کم ہو رہی ہیں",
+    # ---- 🎤 say any transaction
+    "🎤 Say it: any sale, udhaar, expense or stock": "🎤 بول کر لکھیں: کوئی بھی بل، ادھار، خرچہ یا اسٹاک",
+    "For example: “Aslam ko 2 cheeni aur 1 atta diya, 500 cash baqi udhaar” or “bijli ka bill 4500 diya”. You check everything before it is saved.":
+        "مثلاً: ”اسلم کو 2 چینی اور 1 آٹا دیا، 500 نقد باقی ادھار“ یا ”بجلی کا بل 4500 دیا“۔ محفوظ کرنے سے پہلے آپ سب کچھ چیک کریں گے۔",
+    "Nothing to record was understood. Say who, what and how much, e.g. “Bilal ko 3 doodh diye, paise baad mein”.":
+        "لکھنے کے لیے کچھ سمجھ نہیں آیا۔ بتائیں کس کو، کیا اور کتنے کا، مثلاً ”بلال کو 3 دودھ دیے، پیسے بعد میں“۔",
+    "Couldn't understand the voice note with AI: {err}. Type the sentence instead: simple udhaar, payment and expense sentences work without AI.":
+        "AI وائس نوٹ نہیں سمجھ سکا: {err}۔ جملہ لکھ دیں: ادھار، ادائیگی اور خرچے کے سادہ جملے AI کے بغیر بھی چلتے ہیں۔",
+    "AI wasn't available, so the built-in rules read your sentence (udhaar, payments and expenses only). Check every line. ({err})":
+        "AI دستیاب نہیں تھا، اس لیے ایپ کے اپنے اصولوں نے جملہ پڑھا (صرف ادھار، ادائیگی اور خرچے)۔ ہر لائن چیک کریں۔ ({err})",
+    "**{n} to record.** Check each one, fix anything that is wrong, then save.":
+        "**{n} اندراج۔** ہر ایک چیک کریں، جو غلط ہو درست کریں، پھر محفوظ کریں۔",
+    "What happened": "کیا ہوا", "Remove this one": "یہ ہٹا دیں",
+    "Paid to the supplier now (Rs)": "سپلائر کو ابھی دیے (روپے)",
+    "{amount} will be owed to {name}.": "{amount} {name} کے دینے ہوں گے۔",
+    "{amount} to collect on delivery.": "{amount} ڈیلیوری پر لینے ہیں۔",
+    "Not in your product list, so stock won't change for: {items}. Add them on the Inventory page to track their stock.":
+        "یہ آپ کی پروڈکٹ لسٹ میں نہیں، اس لیے ان کا اسٹاک نہیں بدلے گا: {items}۔ اسٹاک کا حساب رکھنے کے لیے انہیں اسٹاک والے صفحے پر شامل کریں۔",
+    "🔎 The AI wasn't sure about this one. Please check it.": "🔎 AI کو اس پر پورا یقین نہیں تھا۔ براہ کرم چیک کریں۔",
+    "✅ Save all ({n})": "✅ سب محفوظ کریں ({n})", "Saved {n}": "{n} محفوظ ہو گئے",
+    "Couldn't save: {err}": "محفوظ نہیں ہو سکا: {err}",
+    "For a sale, an expense, stock bought or a supplier payment, say it on this page instead":
+        "بل، خرچہ، خریدا ہوا اسٹاک یا سپلائر کو ادائیگی؟ وہ اس صفحے پر بول کر لکھیں",
+    "🧾 Sale / bill": "🧾 فروخت / بل", "📒 Udhaar given": "📒 ادھار دیا", "💵 Payment received": "💵 پیسے ملے",
+    "💸 Expense": "💸 خرچہ", "📥 Stock bought": "📥 اسٹاک خریدا", "🚚 Paid a supplier": "🚚 سپلائر کو ادائیگی",
+    "🧵 New order": "🧵 نیا آرڈر",
+    "Add at least one item.": "کم از کم ایک چیز شامل کریں۔", "Some items have no price.": "کچھ چیزوں کی قیمت نہیں لکھی۔",
+    "Write the amount.": "رقم لکھیں۔", "Write the customer's name.": "گاہک کا نام لکھیں۔",
+    "Write the customer's name: part of the bill goes on udhaar.": "گاہک کا نام لکھیں: بل کا کچھ حصہ ادھار میں جائے گا۔",
+    "Write the supplier's name.": "سپلائر کا نام لکھیں۔",
+    "Listening…": "سن رہے ہیں…", "Reading…": "پڑھ رہے ہیں…",
 }

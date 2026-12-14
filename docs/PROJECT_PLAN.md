@@ -133,6 +133,7 @@ Meets every requirement in the brief:
 - [x] Language toggle for the UI: English / اردو (UX)
 - [x] Dark mode (UX)
 - [x] Voice entry and typed sentences ("Aslam ko 500 ka udhaar"), with an offline fallback (AI/ML)
+- [x] Say **any** transaction by voice on New bill / Orders: sales, udhaar, payments, expenses, stock bought, supplier payments, orders; checked before saving (AI/ML + product)
 - [x] Daily summary to the shopkeeper's own WhatsApp (product)
 - [x] Distributor dashboard: sales, profit, stock and udhaar across shops, who to visit first, reorder list; no customer names (product)
 - [x] Safety checks on every reminder; failed AI messages fall back to the checked template (AI/ML)

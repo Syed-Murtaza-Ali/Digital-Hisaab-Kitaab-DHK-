@@ -8,6 +8,7 @@ import streamlit as st
 
 from .. import biz, shop as logic, storage, ui
 from ..ledger import normalize_name
+from .voice_tx import voice_card
 from .common import ctx, customer_names, first_line, load, phone_for, remember_customer, rs, wa_button
 
 TURNAROUND = {"tailor": 7, "dry_cleaner": 3}
@@ -30,6 +31,7 @@ def page() -> None:
     ])
     if st.session_state.get("new_order"):
         order_done(st.session_state.new_order)
+    voice_card("vt_order")
     tab_board, tab_new = st.tabs([t("📋 Orders"), t("➕ New order")])
     with tab_new:
         new_order(orders)

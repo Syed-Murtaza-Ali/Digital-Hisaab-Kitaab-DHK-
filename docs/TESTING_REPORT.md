@@ -14,7 +14,7 @@
 
 ## 2. Automated tests
 
-`python -m pytest tests` runs **[57]** tests on every change (on SQLite and on Postgres). They cover:
+`python -m pytest tests` runs **[66]** tests on every change (on SQLite and on Postgres). They cover:
 
 - the risk score, FIFO ageing, name merging and Urdu honorifics/titles in reminders;
 - WhatsApp number formatting;
@@ -28,6 +28,7 @@
   udhaar needs a customer name; an order's advance, balance and delivery (the rest goes to the khata); late-order
   alerts; stock in and supplier balances; profit and loss (owner's drawings kept apart) and the cash book;
   merging customer spellings; receipts and WhatsApp messages; demo data for every shop type;
+- saying any transaction: items matched to the price list (a short name like "atta" finds "Atta 10 kg", but "Surf" never becomes "Sugar"), missing names/amounts/prices block the save, and each kind is saved with the shop rules (bill → stock and udhaar, purchase → stock, cost price and supplier balance, expense, payment, order); the offline rules for udhaar, payments and expenses;
 - that every interface text has an Urdu translation.
 
 Result: **[all pass]**.

@@ -5,6 +5,7 @@ import pandas as pd
 import streamlit as st
 
 from .. import biz, shop as logic, ui
+from .voice_tx import voice_card
 from .common import ctx, customer_names, first_line, load, phone_for, remember_customer, rs, wa_button
 
 CART = "cart"
@@ -31,6 +32,8 @@ def page() -> None:
     if last:
         bill_done(last)
         return
+
+    voice_card("vt_sale")
 
     left, right = st.columns([5, 6], gap="large")
     with left, st.container(border=True, key="card_sale_add"):

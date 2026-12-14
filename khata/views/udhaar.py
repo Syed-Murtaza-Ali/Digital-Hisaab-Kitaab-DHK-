@@ -13,7 +13,7 @@ from ..ledger import ageing_totals, normalize_name
 from ..reminders import check_message, make_reminder, problems, to_pk_msisdn, whatsapp_link
 from .home import shop_day_extra
 from .common import (BUCKETS, MODE_LABELS, SAMPLES, check_and_save, ctx, first_line, ledger_data,
-                     pdf_count, pdf_page, risk_word, type_label)
+                     link, pdf_count, pdf_page, risk_word, type_label)
 
 
 def scan() -> None:
@@ -308,6 +308,9 @@ def add_entry() -> None:
     C = ctx()
     t, shop_id, today, model = C.t, C.shop_id, C.today, C.model
     ui.hero(C.shop, C.t("Speak, type a sentence or fill the form"))
+    if "sales" in C.modules or "orders" in C.modules:
+        link("sales" if "sales" in C.modules else "orders",
+             t("For a sale, an expense, stock bought or a supplier payment, say it on this page instead"), "🎤")
     entries, summary, owing = ledger_data()
     left, right = st.columns([6, 5], gap="large")
     with left, st.container(border=True, key="card_14"):
