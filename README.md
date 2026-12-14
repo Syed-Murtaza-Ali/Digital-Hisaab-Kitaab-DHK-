@@ -133,7 +133,7 @@ See **[DEPLOY.md](DEPLOY.md)**: Streamlit Community Cloud for the app, Neon Post
 | `khata/storage.py` | Storage: Neon Postgres when `DATABASE_URL` is set, else local SQLite; data kept per shop. Shop tables (products, stock moves, sales, expenses, customers, orders, suppliers, supplier payments) are defined once and created on both. |
 | `khata/config.py` | Reads Streamlit Cloud secrets; shop sign-in |
 | `sample_data/` | Demo pages + ground truth; `make_samples.py` regenerates them |
-| `tests/` | 54 automated tests: ledger, storage (SQLite + Postgres), metrics, voice, reminders, **shop rules** (`test_shop.py`), Urdu coverage |
+| `tests/` | 56 automated tests: ledger, storage (SQLite + Postgres), metrics, voice, reminders, **shop rules** (`test_shop.py`), Urdu coverage |
 | `tests/evaluate_extraction.py` | Batch accuracy test on labelled pages, any model/mode |
 | `tests/summarize_usability.py` | SUS score and task results from the shopkeeper tests |
 | `docs/TESTING_REPORT.md`, `docs/USABILITY_TEST.md` | Testing Report template; shopkeeper test kit (Urdu/English) |

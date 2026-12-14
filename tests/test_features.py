@@ -113,3 +113,37 @@ def test_translator_placeholders_and_patterns():
     assert t.why("Oldest unpaid udhaar is 95 days old; Has never made a payment") == \
         "سب سے پرانا ادھار 95 دن کا ہے؛ کبھی ادائیگی نہیں کی"
     assert i18n.Translator("en")("Customer") == "Customer"
+
+
+def test_fallback_models_include_a_lite_model():
+    from khata import llm
+    models = ["gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.6-flash",
+              "gemini-3.8-flash-lite", "gemini-3.6-flash-lite"]
+    # a full model first: the backups mix full and lite, never the same model again
+    assert llm.fallback_models("gemini-3.8-flash", models, 3) == [
+        "gemini-3.7-flash", "gemini-3.8-flash-lite", "gemini-3.6-flash"]
+    # already on lite: full models first
+    assert llm.fallback_models("gemini-3.8-flash-lite", models, 3) == [
+        "gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.6-flash"]
+    # no lite models available: just the others
+    assert llm.fallback_models("a-flash", ["a-flash", "b-flash"], 3) == ["b-flash"]
+
+
+def test_busy_error_lists_models_in_plain_words(monkeypatch):
+    from khata import llm
+
+    def busy(model, contents, config):
+        err = llm.LLMUnavailable(f"{model} is overloaded (error 503: high demand).")
+        err.retryable = True
+        raise err
+
+    monkeypatch.setattr(llm, "_call_once", busy)
+    monkeypatch.setattr(llm, "available_models", lambda: ["x-flash", "y-flash", "x-flash-lite"])
+    monkeypatch.setattr(llm, "RETRY_WAITS", [0])
+    try:
+        llm._call("x-flash", ["hi"], {})
+        raise AssertionError("should have failed")
+    except llm.LLMUnavailable as exc:
+        msg = str(exc)
+    assert "Tried:" in msg and "x-flash-lite (busy)" in msg and "y-flash (busy)" in msg
+    assert [a["model"] for a in llm.last_attempts] == ["x-flash", "x-flash", "y-flash", "x-flash-lite"]

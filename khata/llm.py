@@ -23,7 +23,7 @@ class LLMUnavailable(RuntimeError):
 
 
 # Fallback list if the model listing call fails. Edit if Google renames models.
-KNOWN_FLASH = ["gemini-flash-latest", "gemini-2.5-flash"]
+KNOWN_FLASH = ["gemini-flash-latest", "gemini-2.5-flash", "gemini-flash-lite-latest"]
 
 
 ENV_FILE = Path(__file__).resolve().parent.parent / ".env"
@@ -131,7 +131,7 @@ def default_model() -> str:
 last_model_used: str | None = None  # shown in the app after a call
 
 RETRY_WAITS = [3]         # one retry on the chosen model after 3 s
-MAX_OTHER_MODELS = 2      # then try up to this many other models, once each
+MAX_OTHER_MODELS = 3      # then try up to this many other models, once each (at least one "lite")
 TOTAL_BUDGET_S = 150      # never keep the user waiting longer than this
 last_attempts: list[dict] = []  # [{model, seconds, result}] of the latest call, for the UI
 
@@ -183,11 +183,44 @@ def _call_once(model: str, contents, config: dict):
         raise err from exc
 
 
+def fallback_models(first: str, models: list[str] | None = None, n: int | None = None) -> list[str]:
+    """Models to try after `first`, best first, always including a "lite" one if there is one.
+
+    The newest full Flash models tend to be busy at the same moments, while Flash-Lite runs
+    separately, so the second backup is a lite model rather than another full one.
+    """
+    models = available_models() if models is None else models
+    n = MAX_OTHER_MODELS if n is None else n
+    full = [m for m in models if m != first and "lite" not in m]
+    lite = [m for m in models if m != first and "lite" in m]
+    order: list[str] = []
+    for group in zip(full, lite):          # full, lite, full, lite, ...
+        order += group
+    order += full[len(lite):] + lite[len(full):]
+    if "lite" in first:                    # already on lite: try full models first
+        order = full + lite
+    return order[:n]
+
+
+def _why(result: str) -> str:
+    """A failed attempt in plain words."""
+    r = result.lower()
+    if "timed out" in r:
+        return "too slow"
+    if "overloaded" in r or "503" in r or "500" in r:
+        return "busy"
+    if "limit" in r or "429" in r:
+        return "free limit reached"
+    if "not available" in r or "404" in r:
+        return "not available to this key"
+    return "error"
+
+
 def _call(model: str | None, contents, config: dict):
     """Retry the chosen model once, then fall back to other Flash models, within a time budget."""
     global last_model_used
     first = model or default_model()
-    others = [m for m in available_models() if m != first][:MAX_OTHER_MODELS]
+    others = fallback_models(first)
     last_attempts.clear()
     t_start = time.time()
     for i, m in enumerate([first, *others]):
@@ -209,9 +242,10 @@ def _call(model: str | None, contents, config: dict):
                     break  # a slow/blocked model won't do better right away: try the next one
                 if attempt < len(waits):
                     time.sleep(waits[attempt])
+    tried = ", ".join(f"{a['model']} ({_why(a['result'])})" for a in last_attempts)
     raise LLMUnavailable(
-        "Gemini is busy or out of free quota right now. Wait a minute and try again. Details: "
-        + " | ".join(a["result"] for a in last_attempts[-3:]))
+        "Google's free Gemini models are busy right now. Wait a minute and try again, or pick "
+        f"another model in 🤖 AI settings. Tried: {tried}.")
 
 
 MODES = ("quick", "normal", "careful")  # reading speed vs. care; logged in the accuracy test

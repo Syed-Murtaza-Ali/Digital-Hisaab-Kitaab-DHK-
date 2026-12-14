@@ -14,7 +14,7 @@
 
 ## 2. Automated tests
 
-`python -m pytest tests` runs **[54]** tests on every change (on SQLite and on Postgres). They cover:
+`python -m pytest tests` runs **[56]** tests on every change (on SQLite and on Postgres). They cover:
 
 - the risk score, FIFO ageing, name merging and Urdu honorifics/titles in reminders;
 - WhatsApp number formatting;
@@ -115,6 +115,7 @@ our own testing; add the ones from §3–§5.
 | 7 | AI reminder could state a wrong amount | Checks on every message; failed AI message → checked template | Wrong amounts blocked |
 | 8 | After switching a shop to "tailor", no stitching services to pick in an order | Settings offers the new type's example price list | Orders work right after the switch |
 | 9 | Dry-cleaner shops had the price list switched off by default, but orders need it | Price list on by default for dry cleaners | Rates editable from day one |
+| 10 | On 14 Dec 2026 the three newest Flash models were all busy (503) or timed out (504) at once, so the automatic switch had nothing healthy to switch to | Backups now always include a Flash-Lite model (which runs separately), 3 backups instead of 2 within the same 150 s limit, and the error lists in plain words which models were tried and why | **[fill in: re-test result]** |
 | [ ] | | | |
 
 ## 7. Limitations

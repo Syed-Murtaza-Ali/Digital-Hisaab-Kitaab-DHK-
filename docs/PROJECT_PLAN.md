@@ -175,6 +175,7 @@ Break the results down by **page language** (Urdu script / English / Roman Urdu)
 | 8 | An AI-written reminder could state a wrong amount or an impolite phrase, and the template fallback was unchecked | Every message (AI or template) is checked: amount matches the balance, polite greeting, no threats/interest/penalties, no placeholders, valid number. A failed AI message is replaced by the template automatically; a failed edit blocks the WhatsApp button | Wrong amounts can't be sent by accident |
 | 9 | Switching a test shop from kiryana to tailor left only grocery items, so an order had no stitching services to pick | Changing the shop type in Settings now offers that type's example price list | Orders can be taken right after switching |
 | 10 | A dry cleaner's default pages hid the price list that its orders are built from | "Price list & stock" is on by default for dry cleaners | Services and rates are editable from day one |
+| 11 | On 14 Dec 2026 all three newest Flash models were busy or timed out at the same time, so switching models didn't help | Backups now always include a Flash-Lite model, 3 backups instead of 2 (same 150 s limit), and a plain-words error listing what was tried | **[fill in: re-test result]** |
 
 First real-page test: an Urdu handwritten boutique invoice (7 lines). **All 7 amounts, the item names, the date and the customer name were read correctly; total Rs 17,050 matched the page.**
 
