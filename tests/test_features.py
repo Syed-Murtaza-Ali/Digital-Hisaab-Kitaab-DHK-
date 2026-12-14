@@ -147,3 +147,10 @@ def test_busy_error_lists_models_in_plain_words(monkeypatch):
         msg = str(exc)
     assert "Tried:" in msg and "x-flash-lite (busy)" in msg and "y-flash (busy)" in msg
     assert [a["model"] for a in llm.last_attempts] == ["x-flash", "x-flash", "y-flash", "x-flash-lite"]
+
+
+def test_ai_note_that_says_none_is_dropped():
+    from khata.extract import clean_note
+    for empty in (None, "", "None", "none.", "N/A", "-", "null"):
+        assert clean_note(empty) == ""
+    assert clean_note("Line 3 crossed out") == "Line 3 crossed out"

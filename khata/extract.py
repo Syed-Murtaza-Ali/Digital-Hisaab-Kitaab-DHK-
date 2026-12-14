@@ -75,6 +75,14 @@ def _clean_entry(e: dict) -> dict | None:
     }
 
 
+def clean_note(note) -> str:
+    """The AI's note, or "" when it only says there is nothing to note ("None", "N/A", "-")."""
+    text = str(note or "").strip()
+    if text.lower().strip(" .") in {"", "none", "null", "n/a", "na", "nil", "-", "no notes", "nothing"}:
+        return ""
+    return text
+
+
 def extract_page(image_bytes: bytes, today: date | None = None, model: str | None = None,
                  careful: bool = False, mode: str | None = None) -> dict:
     """Send one page photo to Gemini and return {"page_language", "entries", "notes"}."""
@@ -90,7 +98,7 @@ def extract_page(image_bytes: bytes, today: date | None = None, model: str | Non
     )
     entries = [c for e in result.get("entries", []) if (c := _clean_entry(e))]
     return {"page_language": result.get("page_language", ""),
-            "entries": entries, "notes": result.get("notes", "")}
+            "entries": entries, "notes": clean_note(result.get("notes"))}
 
 
 # ---------------------------------------------------------------- supplier bills
@@ -150,4 +158,4 @@ def extract_bill(image_bytes: bytes, today: date | None = None, model: str | Non
             items.append({"name": str(i["name"]).strip(), "qty": qty, "unit": i.get("unit") or None,
                           "unit_price": round(price, 2)})
     return {"supplier": out.get("supplier") or None, "date": out.get("date") or today.isoformat(),
-            "items": items, "bill_total": out.get("bill_total"), "notes": out.get("notes", "")}
+            "items": items, "bill_total": out.get("bill_total"), "notes": clean_note(out.get("notes"))}
